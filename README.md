@@ -1,6 +1,6 @@
 # Retail Shop Inventory and Billing System (C Mini Project)
 
-**Course:** C Programming (U25RCSG01)  |  **Project 8**
+**Course:** C Programming (U25RCSG01)  |  **Project 8**  |  **Team size:** 4 members
 
 ## Problem Statement
 Small retail shops often keep stock and bills in notebooks, which causes wrong
@@ -38,53 +38,9 @@ and produces sales reports.
 | `auto` | local variables in `calculateBill()` |
 | `extern` | `inventory`, `productCount`, `taxRate` shared across files |
 
-## Module Split (5 members)
-| Member | File | Functions |
+## Module Split (4 members)
+| Member | Files | Functions |
 |---|---|---|
-| Member 1 | `module1_inventory.c` | `addProduct()`, `displayProducts()`, `deleteProduct()`, `findIndexById()`, `printProduct()` |
+| Member 1 | `module1_inventory.c`, `shop.h` | `addProduct()`, `displayProducts()`, `deleteProduct()`, `findIndexById()`, `printProduct()` |
 | Member 2 | `module2_stock.c` | `updateStock()`, `searchProduct()`, `lowStockAlert()` |
-| Member 3 | `module3_billing.c` | `newSale()`, `addToCart()`, `calculateBill()` |
-| Member 4 | `module4_invoice.c` | `generateInvoice()`, `showInvoiceHistory()`, `nextInvoiceNumber()` |
-| Member 5 | `module5_files_reports.c` + `main.c` | `saveProducts()`, `loadProducts()`, `salesReport()`, `setTaxRate()`, input helpers, main menu |
-
-`shop.h` is the shared header (structures, union, extern variables, prototypes).
-
-## How to Compile and Run
-
-### Option A - Dev-C++ (single file, easiest)
-1. Open `retail_shop_all.c` in Dev-C++ (the file must end in `.c`).
-2. Press **F11** (Compile & Run).
-
-### Option B - Dev-C++ project (all modules joined)
-1. File -> New -> Project -> **Console Application**, choose **C Project**, name it `RetailShop`.
-2. Delete the default `main.c` from the project.
-3. Project -> **Add to Project** and select `main.c`, `module1_inventory.c`, `module2_stock.c`, `module3_billing.c`, `module4_invoice.c`, `module5_files_reports.c`. Keep `shop.h` in the same folder.
-4. Press **F11**.
-
-### Option C - GCC command line
-```
-gcc main.c module1_inventory.c module2_stock.c module3_billing.c module4_invoice.c module5_files_reports.c -o shop
-./shop
-```
-
-## Sample Flow
-1. Choose `1` and add a few products.
-2. Choose `6` for a new sale, enter customer details, add items by ID, enter `0` to finish, confirm.
-3. Choose `7` to see the sales report.
-
-## Files Created by the Program
-- `inventory.dat` - product data and tax rate
-- `sales.txt` - one line per sale (used for reports)
-- `invoices.txt` - full printed invoices
-
-## Screenshots
-Add your output screenshots here (menu, add product, billing, invoice, report).
-
-## Team
-| Member | Name | GitHub username |
-|---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+|
