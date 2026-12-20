@@ -41,10 +41,10 @@ and produces sales reports.
 ## Module Split (4 members)
 | Member | Files | Functions |
 |---|---|---|
-| Member 1 | `module1_inventory.c`, `shop.h` | `addProduct()`, `displayProducts()`, `deleteProduct()`, `findIndexById()`, `printProduct()` |
-| Member 2 | `module2_stock.c` | `updateStock()`, `searchProduct()`, `lowStockAlert()` |
-| Member 3 | `module3_billing.c`, `module4_invoice.c` | `newSale()`, `addToCart()`, `calculateBill()`, `generateInvoice()`, `showInvoiceHistory()`, `nextInvoiceNumber()` |
-| Member 4 | `module5_files_reports.c`, `main.c` | `saveProducts()`, `loadProducts()`, `salesReport()`, `setTaxRate()`, input helpers, main menu |
+| Member 1-HARINI V K | `module1_inventory.c`, `shop.h` | `addProduct()`, `displayProducts()`, `deleteProduct()`, `findIndexById()`, `printProduct()` |
+| Member 2-SOWMYA A | `module2_stock.c` | `updateStock()`, `searchProduct()`, `lowStockAlert()` |
+| Member 3-ROKITHA S | `module3_billing.c`, `module4_invoice.c` | `newSale()`, `addToCart()`, `calculateBill()`, `generateInvoice()`, `showInvoiceHistory()`, `nextInvoiceNumber()` |
+| Member 4-NISHANTH | `module5_files_reports.c`, `main.c` | `saveProducts()`, `loadProducts()`, `salesReport()`, `setTaxRate()`, input helpers, main menu |
 
 `shop.h` is the shared header (structures, union, extern variables, prototypes).
 
@@ -81,6 +81,6 @@ gcc main.c module1_inventory.c module2_stock.c module3_billing.c module4_invoice
 | Member | Name | GitHub username |
 |---|---|---|
 | 1 | Harini V K | harini-5453 |
-| 2 | | |
-| 3 | | |
-| 4 | | |
+| 2 | Sowmya A | sowmya6174 |
+| 3 | Rokitha S | rokitha1104 |
+| 4 | Nishanth | |
