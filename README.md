@@ -94,4 +94,4 @@ gcc main.c module1_inventory.c module2_stock.c module3_billing.c module4_invoice
 | 1 | Harini V K | harini-5453 |
 | 2 | Sowmya A | sowmya6174 |
 | 3 | Rokitha S | rokitha1104 |
-| 4 | Nishanth | |
+| 4 | Nishanth A|nishanth5494 |
