@@ -75,7 +75,18 @@ gcc main.c module1_inventory.c module2_stock.c module3_billing.c module4_invoice
 - `inventory.dat` - product data and tax rate
 - `sales.txt` - one line per sale (used for reports)
 - `invoices.txt` - full printed invoices
-
+## Screenshots
+<img width="450" height="362" alt="Screenshot 2026-12-20 160201" src="https://github.com/user-attachments/assets/5163be92-a94a-4298-a3d9-1d877ccdf1f5" />
+<img width="516" height="398" alt="Screenshot 2026-12-20 160144" src="https://github.com/user-attachments/assets/7280a522-8e60-42a6-b4d4-92d48688819a" />
+<img width="345" height="57" alt="Screenshot 2026-12-20 160024" src="https://github.com/user-attachments/assets/e177adbd-a43e-408b-a183-4d3507216a9b" />
+<img width="270" height="76" alt="Screenshot 2026-12-20 155610" src="https://github.com/user-attachments/assets/38b5c0c1-eecd-4161-8bfd-4b19847b988e" />
+<img width="310" height="100" alt="Screenshot 2026-12-20 155605" src="https://github.com/user-attachments/assets/677e243b-025f-4d04-8407-6a7564532275" />
+<img width="459" height="343" alt="Screenshot 2026-12-20 155532" src="https://github.com/user-attachments/assets/a576728c-e47b-4a8c-8054-533abfe40cd7" />
+<img width="346" height="152" alt="Screenshot 2026-12-20 155508" src="https://github.com/user-attachments/assets/8752dedb-aeb3-4215-9dd4-421dee9ae63e" />
+<img width="469" height="182" alt="Screenshot 2026-12-20 155432" src="https://github.com/user-attachments/assets/ad47e93b-4391-4b43-afc0-195e1ff7cf0d" />
+<img width="560" height="321" alt="Screenshot 2026-12-20 132919" src="https://github.com/user-attachments/assets/fd6dc247-be12-4108-928c-078c438f99bb" />
+<img width="513" height="160" alt="Screenshot 2026-12-20 155550" src="https://github.com/user-attachments/assets/69ea5945-2f27-4dbf-86f0-31658c23fbcc" />
+<img width="507" height="181" alt="Screenshot 2026-12-20 160130" src="https://github.com/user-attachments/assets/b64e104e-bef6-44eb-b392-b0379ba76a3c" />
 
 ## Team
 | Member | Name | GitHub username |
