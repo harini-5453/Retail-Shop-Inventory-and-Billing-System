@@ -1,0 +1,59 @@
+/* ======================================================================
+   RETAIL SHOP INVENTORY AND BILLING SYSTEM
+   main.c : Main menu + definitions of shared (extern) variables
+   Course : C Programming Mini Project (Project 8)
+   ====================================================================== */
+#include "shop.h"
+
+/* Definitions of the variables declared 'extern' in shop.h */
+struct Product inventory[MAX_PRODUCTS];
+int productCount = 0;
+float taxRate = 5.0f;           /* default tax = 5% */
+
+int main(void)
+{
+    int choice;
+
+    loadProducts();
+
+    do
+    {
+        printf("\n==========================================\n");
+        printf("   RETAIL SHOP INVENTORY & BILLING SYSTEM\n");
+        printf("==========================================\n");
+        printf(" 1. Add product\n");
+        printf(" 2. View all products\n");
+        printf(" 3. Update stock\n");
+        printf(" 4. Search product\n");
+        printf(" 5. Low stock alert\n");
+        printf(" 6. New sale (billing + invoice)\n");
+        printf(" 7. Sales report\n");
+        printf(" 8. View invoice history\n");
+        printf(" 9. Set tax rate\n");
+        printf("10. Delete product\n");
+        printf(" 0. Exit\n");
+        printf("Enter your choice: ");
+        choice = readInt();
+
+        switch (choice)
+        {
+            case 1:  addProduct();          break;
+            case 2:  displayProducts();     break;
+            case 3:  updateStock();         break;
+            case 4:  searchProduct();       break;
+            case 5:  lowStockAlert();       break;
+            case 6:  newSale();             break;
+            case 7:  salesReport();         break;
+            case 8:  showInvoiceHistory();  break;
+            case 9:  setTaxRate();          break;
+            case 10: deleteProduct();       break;
+            case 0:  printf("Data saved. Goodbye!\n"); break;
+            default: printf("Invalid choice. Try again.\n");
+        }
+    } while (choice != 0);
+
+    saveProducts();
+    printf("\nPress Enter to close...");
+    getchar();
+    return 0;
+}

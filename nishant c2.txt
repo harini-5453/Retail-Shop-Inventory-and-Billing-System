@@ -1,0 +1,203 @@
+/* ======================================================================
+   MODULE 5 : FILE HANDLING, REPORTS, SETTINGS, INPUT HELPERS  (Member 5)
+   Functions: saveProducts(), loadProducts(), salesReport(), setTaxRate(),
+              readInt(), readLong(), readFloat(), readString()
+   Concepts : file pointers (binary + text files), extern taxRate,
+              pointers, safe input handling
+   ====================================================================== */
+#include "shop.h"
+
+/* ---------- Input helpers (avoid scanf problems) ---------- */
+void readString(char *buf, int size)
+{
+    size_t len;
+    int c;
+
+    if (fgets(buf, size, stdin) == NULL)
+    {
+        buf[0] = '\0';
+        return;
+    }
+    len = strlen(buf);
+    if (len > 0 && buf[len - 1] == '\n')
+    {
+        buf[len - 1] = '\0';
+    }
+    else
+    {
+        /* line was longer than the buffer: discard the rest */
+        while ((c = getchar()) != '\n' && c != EOF)
+            ;
+    }
+}
+
+int readInt(void)
+{
+    char buf[60];
+    int v;
+
+    while (1)
+    {
+        if (fgets(buf, sizeof(buf), stdin) == NULL)
+            return 0;
+        if (sscanf(buf, "%d", &v) == 1)
+            return v;
+        printf("Invalid number, try again: ");
+    }
+}
+
+long readLong(void)
+{
+    char buf[60];
+    long v;
+
+    while (1)
+    {
+        if (fgets(buf, sizeof(buf), stdin) == NULL)
+            return 0;
+        if (sscanf(buf, "%ld", &v) == 1)
+            return v;
+        printf("Invalid number, try again: ");
+    }
+}
+
+float readFloat(void)
+{
+    char buf[60];
+    float v;
+
+    while (1)
+    {
+        if (fgets(buf, sizeof(buf), stdin) == NULL)
+            return 0.0f;
+        if (sscanf(buf, "%f", &v) == 1)
+            return v;
+        printf("Invalid number, try again: ");
+    }
+}
+
+/* ---------- Binary file: inventory + tax rate ---------- */
+void saveProducts(void)
+{
+    FILE *fp;
+
+    fp = fopen(INVENTORY_FILE, "wb");
+    if (fp == NULL)
+    {
+        printf("Error: cannot save inventory file!\n");
+        return;
+    }
+    fwrite(&productCount, sizeof(int), 1, fp);
+    fwrite(&taxRate, sizeof(float), 1, fp);
+    if (productCount > 0)
+        fwrite(inventory, sizeof(struct Product), (size_t)productCount, fp);
+    fclose(fp);
+}
+
+void loadProducts(void)
+{
+    FILE *fp;
+    int count = 0;
+    float rate = 0.0f;
+
+    fp = fopen(INVENTORY_FILE, "rb");
+    if (fp == NULL)
+    {
+        productCount = 0;       /* first run: no file yet */
+        return;
+    }
+
+    if (fread(&count, sizeof(int), 1, fp) != 1 ||
+        fread(&rate, sizeof(float), 1, fp) != 1 ||
+        count < 0 || count > MAX_PRODUCTS)
+    {
+        printf("Inventory file is damaged. Starting with empty inventory.\n");
+        productCount = 0;
+        fclose(fp);
+        return;
+    }
+
+    if (count > 0 &&
+        fread(inventory, sizeof(struct Product), (size_t)count, fp) != (size_t)count)
+    {
+        printf("Inventory file is incomplete. Starting with empty inventory.\n");
+        productCount = 0;
+        fclose(fp);
+        return;
+    }
+
+    productCount = count;
+    if (rate >= 0.0f && rate <= 100.0f)
+        taxRate = rate;
+    fclose(fp);
+}
+
+/* ---------- Sales report (reads sales.txt) ---------- */
+void salesReport(void)
+{
+    FILE *fp;
+    char line[200];
+    char date[30];
+    char name[30];
+    int inv, count = 0, i;
+    float sub, disc, tx, tot;
+    float sumSub = 0, sumDisc = 0, sumTax = 0, sumTotal = 0;
+    float stockValue = 0;
+
+    printf("\n--- SALES REPORT ---\n");
+    fp = fopen(SALES_FILE, "r");
+    if (fp == NULL)
+    {
+        printf("No sales recorded yet.\n");
+    }
+    else
+    {
+        printf("%-4s %-17s %-14s %9s %8s %8s %10s\n",
+               "Inv", "Date", "Customer", "Subtotal", "Disc", "Tax", "Total");
+        printf("---------------------------------------------------------------------------\n");
+        while (fgets(line, sizeof(line), fp) != NULL)
+        {
+            if (sscanf(line, "%d|%29[^|]|%29[^|]|%f|%f|%f|%f",
+                       &inv, date, name, &sub, &disc, &tx, &tot) == 7)
+            {
+                printf("%-4d %-17s %-14.14s %9.2f %8.2f %8.2f %10.2f\n",
+                       inv, date, name, sub, disc, tx, tot);
+                sumSub += sub;
+                sumDisc += disc;
+                sumTax += tx;
+                sumTotal += tot;
+                count++;
+            }
+        }
+        fclose(fp);
+        printf("---------------------------------------------------------------------------\n");
+        printf("Total invoices : %d\n", count);
+        printf("Total sales    : Rs %.2f\n", sumTotal);
+        printf("Discount given : Rs %.2f\n", sumDisc);
+        printf("Tax collected  : Rs %.2f\n", sumTax);
+        if (count > 0)
+            printf("Average bill   : Rs %.2f\n", sumTotal / count);
+    }
+
+    for (i = 0; i < productCount; i++)
+        stockValue += inventory[i].price * inventory[i].qty;
+    printf("Current stock value in shop: Rs %.2f\n", stockValue);
+}
+
+/* ---------- Tax setting (extern variable shared by all modules) ---------- */
+void setTaxRate(void)
+{
+    float r;
+
+    printf("\nCurrent tax rate: %.2f%%\n", taxRate);
+    printf("Enter new tax rate (0 - 100): ");
+    r = readFloat();
+    if (r < 0.0f || r > 100.0f)
+    {
+        printf("Invalid rate. Tax rate not changed.\n");
+        return;
+    }
+    taxRate = r;
+    saveProducts();
+    printf("Tax rate updated to %.2f%%\n", taxRate);
+}
